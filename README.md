@@ -22,7 +22,7 @@ Official community repository hosting reusable scraping templates (`_templates/*
 | ID | Name | Lang | Template | Website | Config |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | `mangamoins-fr` | **MangaMoins** | `FR` | _custom_ | [https://mangamoins.com](https://mangamoins.com) | [`sources/mangamoins-fr.json`](./sources/mangamoins-fr.json) |
-| `mangas-origines-fr` | **Mangas-Origines.fr** | `FR` | `origines` | [https://mangas-origines.fr](https://mangas-origines.fr) | [`sources/mangas-origines-fr.json`](./sources/mangas-origines-fr.json) |
+| `mangas-origines-fr` | **Mangas Kaï** | `FR` | _custom_ | [https://mangaskai.com](https://mangaskai.com) | [`sources/mangas-origines-fr.json`](./sources/mangas-origines-fr.json) |
 <!-- SOURCES_TABLE_END -->
 
 ---

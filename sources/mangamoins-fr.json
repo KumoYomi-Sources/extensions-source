@@ -148,6 +148,7 @@
       "responseType": "json"
     },
     "itemsPath": "chapters",
+    "sortByNumber": "desc",
     "fields": {
       "title": {
         "jsonTemplate": "Chapitre {{num}} - {{title}}",
@@ -200,7 +201,16 @@
       "baseUrlJsonPath": "pagesBaseUrl",
       "padStart": 2,
       "extension": "webp",
-      "stripSuffixes": ["_b"]
+      "stripSuffixes": ["_b"],
+      "stripTokensFromScript": {
+        "url": "{{baseUrl}}/includes/components/js/reader.js",
+        "regexes": [
+          "polochon['\"]?\\s*\\]?\\s*=\\s*['\"]([^'\"]+)['\"]",
+          "['\"]([^'\"]*)['\"]"
+        ],
+        "minLength": 3,
+        "fallbackTokens": ["a1f", "Z0_9"]
+      }
     }
   }
 }

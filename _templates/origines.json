@@ -43,7 +43,7 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       }
     }
@@ -86,7 +86,7 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       }
     }
@@ -129,7 +129,7 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       }
     }
@@ -146,7 +146,7 @@
       },
       "cover": {
         "selector": "div.ori-sr-cover img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       },
       "author": {

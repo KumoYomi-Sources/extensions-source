@@ -28,7 +28,7 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       },
       "latestChapter": {
@@ -60,7 +60,7 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
         "absoluteUrl": true
       },
       "latestChapter": {
@@ -108,7 +108,7 @@
       },
       "cover": {
         "selector": ".thumb img",
-        "attr": ["data-src", "src"],
+        "attr": ["data-srcset", "srcset", "data-src", "src"],
         "absoluteUrl": true
       },
       "author": {

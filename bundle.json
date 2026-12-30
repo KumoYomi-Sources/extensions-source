@@ -48,6 +48,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -98,6 +100,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -170,6 +174,8 @@
           "cover": {
             "selector": "div.summary_image img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -286,6 +292,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -325,6 +333,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -384,6 +394,8 @@
           "cover": {
             "selector": ".thumb img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "src"
             ],
@@ -498,6 +510,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -545,6 +559,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -592,6 +608,8 @@
           "cover": {
             "selector": "img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -613,6 +631,8 @@
           "cover": {
             "selector": "div.ori-sr-cover img",
             "attr": [
+              "data-srcset",
+              "srcset",
               "data-src",
               "data-lazy-src",
               "src"
@@ -882,6 +902,7 @@
           "responseType": "json"
         },
         "itemsPath": "chapters",
+        "sortByNumber": "desc",
         "fields": {
           "title": {
             "jsonTemplate": "Chapitre {{num}} - {{title}}",
@@ -936,18 +957,275 @@
           "extension": "webp",
           "stripSuffixes": [
             "_b"
-          ]
+          ],
+          "stripTokensFromScript": {
+            "url": "{{baseUrl}}/includes/components/js/reader.js",
+            "regexes": [
+              "polochon['\"]?\\s*\\]?\\s*=\\s*['\"]([^'\"]+)['\"]",
+              "['\"]([^'\"]*)['\"]"
+            ],
+            "minLength": 3,
+            "fallbackTokens": [
+              "a1f",
+              "Z0_9"
+            ]
+          }
         }
       }
     },
     {
       "id": "mangas-origines-fr",
-      "name": "Mangas-Origines.fr",
+      "name": "Mangas Kaï",
       "lang": "fr",
-      "extends": "origines",
-      "baseUrl": "https://mangas-origines.fr",
-      "vars": {
-        "mangaPath": "oeuvre"
+      "baseUrl": "https://mangaskai.com",
+      "popular": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/oeuvres",
+          "headers": {
+            "Referer": "{{baseUrl}}/"
+          },
+          "responseType": "json"
+        },
+        "itemsPath": "s",
+        "excludeIf": {
+          "field": "5",
+          "equals": 3
+        },
+        "clientSort": [
+          {
+            "field": "7",
+            "direction": "desc"
+          },
+          {
+            "field": "8",
+            "direction": "desc"
+          }
+        ],
+        "clientPaginate": true,
+        "pageSize": 36,
+        "fields": {
+          "title": {
+            "jsonPath": "1"
+          },
+          "url": {
+            "jsonPath": "2",
+            "prefix": "{{baseUrl}}/manga/",
+            "suffix": "/"
+          },
+          "cover": {
+            "jsonPath": "3",
+            "replace": [
+              {
+                "pattern": "^(?!https?://|/)",
+                "replacement": "/i/w/"
+              }
+            ],
+            "absoluteUrl": true
+          }
+        }
+      },
+      "latest": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/oeuvres",
+          "headers": {
+            "Referer": "{{baseUrl}}/"
+          },
+          "responseType": "json"
+        },
+        "itemsPath": "s",
+        "excludeIf": {
+          "field": "5",
+          "equals": 3
+        },
+        "clientSort": [
+          {
+            "field": "12",
+            "direction": "desc"
+          }
+        ],
+        "clientPaginate": true,
+        "pageSize": 36,
+        "fields": {
+          "title": {
+            "jsonPath": "1"
+          },
+          "url": {
+            "jsonPath": "2",
+            "prefix": "{{baseUrl}}/manga/",
+            "suffix": "/"
+          },
+          "cover": {
+            "jsonPath": "3",
+            "replace": [
+              {
+                "pattern": "^(?!https?://|/)",
+                "replacement": "/i/w/"
+              }
+            ],
+            "absoluteUrl": true
+          }
+        }
+      },
+      "search": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/oeuvres",
+          "headers": {
+            "Referer": "{{baseUrl}}/"
+          },
+          "responseType": "json"
+        },
+        "itemsPath": "s",
+        "excludeIf": {
+          "field": "5",
+          "equals": 3
+        },
+        "clientFilterFields": [
+          "1",
+          "13"
+        ],
+        "clientSort": [
+          {
+            "field": "7",
+            "direction": "desc"
+          },
+          {
+            "field": "8",
+            "direction": "desc"
+          }
+        ],
+        "clientPaginate": true,
+        "pageSize": 36,
+        "fields": {
+          "title": {
+            "jsonPath": "1"
+          },
+          "url": {
+            "jsonPath": "2",
+            "prefix": "{{baseUrl}}/manga/",
+            "suffix": "/"
+          },
+          "cover": {
+            "jsonPath": "3",
+            "replace": [
+              {
+                "pattern": "^(?!https?://|/)",
+                "replacement": "/i/w/"
+              }
+            ],
+            "absoluteUrl": true
+          }
+        }
+      },
+      "mangaDetails": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/fiche/{{mangaSlug}}",
+          "headers": {
+            "Referer": "{{mangaUrl}}"
+          },
+          "responseType": "json"
+        },
+        "fields": {
+          "title": {
+            "jsonPath": "s.t"
+          },
+          "cover": {
+            "jsonPath": "s.couv",
+            "replace": [
+              {
+                "pattern": "^(?!https?://|/)",
+                "replacement": "/i/w/"
+              }
+            ],
+            "absoluteUrl": true
+          },
+          "author": {
+            "jsonPath": "s.auteurs",
+            "joinAll": ", "
+          },
+          "artist": {
+            "jsonPath": "s.artistes",
+            "joinAll": ", "
+          },
+          "description": {
+            "jsonPath": "s.synopsis",
+            "replace": [
+              {
+                "pattern": "\\r\\n",
+                "replacement": "\n"
+              }
+            ]
+          },
+          "genres": {
+            "jsonPath": "s.genres",
+            "joinAll": ", "
+          },
+          "altTitles": {
+            "jsonPath": "s.autres",
+            "replace": [
+              {
+                "pattern": "\\|",
+                "replacement": ";"
+              }
+            ]
+          },
+          "status": {
+            "jsonPath": "s.statut"
+          }
+        },
+        "statusMap": {
+          "on-going": "ongoing",
+          "end": "completed",
+          "completed": "completed",
+          "on-hold": "hiatus",
+          "canceled": "cancelled"
+        }
+      },
+      "chapters": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/fiche/{{mangaSlug}}",
+          "headers": {
+            "Referer": "{{mangaUrl}}"
+          },
+          "responseType": "json"
+        },
+        "itemsPath": "s.chapitres",
+        "fields": {
+          "title": {
+            "jsonTemplate": "{{nom}} - {{ext}}",
+            "replace": [
+              {
+                "pattern": "\\s*-\\s*$",
+                "replacement": ""
+              }
+            ]
+          },
+          "url": {
+            "jsonTemplate": "{{baseUrl}}/manga/{{mangaSlug}}/{{slug}}/"
+          },
+          "date": {
+            "jsonPath": "date"
+          }
+        }
+      },
+      "pages": {
+        "request": {
+          "method": "GET",
+          "url": "{{baseUrl}}/wp/chapitre/{{chapterParentSlug}}/{{chapterSlug}}",
+          "headers": {
+            "Referer": "{{chapterUrl}}"
+          },
+          "responseType": "json"
+        },
+        "itemsPath": "pages",
+        "imageUrl": {
+          "jsonPath": "u",
+          "absoluteUrl": true
+        }
       }
     }
   ]
