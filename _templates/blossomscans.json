@@ -1,0 +1,170 @@
+{
+  "id": "blossomscans",
+  "name": "BlossomScans REST JSON Theme",
+  "lang": "fr",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?page={{page}}&limit=36&sort=popularity",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "cover",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.page",
+      "pageSize": 1
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?page={{page}}&limit=36&sort=recent",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "cover",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.page",
+      "pageSize": 1
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?page={{page}}&limit=36&sort=popularity&search={{encodedQuery}}",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "cover",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.page",
+      "pageSize": 1
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "cover": {
+        "jsonPath": "cover",
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "author"
+      },
+      "artist": {
+        "jsonPath": "artist"
+      },
+      "description": {
+        "jsonPath": "synopsis"
+      },
+      "genres": {
+        "jsonPath": "genres",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "status"
+      }
+    },
+    "statusMap": {
+      "ongoing": "ongoing",
+      "completed": "completed",
+      "hiatus": "hiatus"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapters",
+    "excludeIf": {
+      "field": "isPremium",
+      "truthy": true,
+      "unlessPastDateField": "freeAt"
+    },
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}",
+        "replace": [
+          {
+            "pattern": "\\s*-\\s*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/serie/{{mangaSlug}}/chapitre/{{number}}?id={{chapterId}}"
+      },
+      "date": {
+        "jsonPath": "publishedAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{chapterPath[1]}}",
+      "responseType": "json"
+    },
+    "findEntry": {
+      "itemsPath": "chapters",
+      "matchField": "chapterId",
+      "matchTemplate": "{{chapterQueryId}}",
+      "parseJsonArrayField": "pages"
+    },
+    "imageUrl": {
+      "jsonPath": "",
+      "absoluteUrl": true
+    }
+  }
+}

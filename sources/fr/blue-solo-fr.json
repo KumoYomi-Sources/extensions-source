@@ -1,0 +1,184 @@
+{
+  "id": "blue-solo-fr",
+  "name": "Blue Solo",
+  "lang": "fr",
+  "baseUrl": "https://mangadex.org",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/bluesolo/res/mipmap-xxxhdpi/ic_launcher.png",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/manga?group=4bd5fd9a-ee2f-40ae-8551-28e49be30cd2&includes[]=cover_art&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&order[followedCount]=desc&limit=24&offset={{offset:24}}",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "limit",
+      "pageSize": 24
+    },
+    "fields": {
+      "title": {
+        "jsonPath": [
+          "attributes.title.fr",
+          "attributes.title.en",
+          "attributes.title.ja-ro",
+          "attributes.title.*"
+        ]
+      },
+      "url": {
+        "jsonTemplate": "https://mangadex.org/title/{{id}}"
+      },
+      "cover": {
+        "jsonTemplate": "https://uploads.mangadex.org/covers/{{id}}/{{relationships[type=cover_art].attributes.fileName}}.512.jpg"
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/manga?group=4bd5fd9a-ee2f-40ae-8551-28e49be30cd2&includes[]=cover_art&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&order[latestUploadedChapter]=desc&limit=24&offset={{offset:24}}",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "limit",
+      "pageSize": 24
+    },
+    "fields": {
+      "title": {
+        "jsonPath": [
+          "attributes.title.fr",
+          "attributes.title.en",
+          "attributes.title.ja-ro",
+          "attributes.title.*"
+        ]
+      },
+      "url": {
+        "jsonTemplate": "https://mangadex.org/title/{{id}}"
+      },
+      "cover": {
+        "jsonTemplate": "https://uploads.mangadex.org/covers/{{id}}/{{relationships[type=cover_art].attributes.fileName}}.512.jpg"
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/manga?group=4bd5fd9a-ee2f-40ae-8551-28e49be30cd2&title={{encodedQuery}}&includes[]=cover_art&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&order[relevance]=desc&limit=24&offset={{offset:24}}",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "limit",
+      "pageSize": 24
+    },
+    "fields": {
+      "title": {
+        "jsonPath": [
+          "attributes.title.fr",
+          "attributes.title.en",
+          "attributes.title.ja-ro",
+          "attributes.title.*"
+        ]
+      },
+      "url": {
+        "jsonTemplate": "https://mangadex.org/title/{{id}}"
+      },
+      "cover": {
+        "jsonTemplate": "https://uploads.mangadex.org/covers/{{id}}/{{relationships[type=cover_art].attributes.fileName}}.512.jpg"
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/manga/{{mangaSlug}}?includes[]=cover_art&includes[]=author&includes[]=artist",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": [
+          "data.attributes.title.fr",
+          "data.attributes.title.en",
+          "data.attributes.title.ja-ro",
+          "data.attributes.title.*"
+        ]
+      },
+      "cover": {
+        "jsonTemplate": "https://uploads.mangadex.org/covers/{{data.id}}/{{data.relationships[type=cover_art].attributes.fileName}}"
+      },
+      "synopsis": {
+        "jsonPath": [
+          "data.attributes.description.fr",
+          "data.attributes.description.en",
+          "data.attributes.description.*"
+        ]
+      },
+      "author": {
+        "jsonPath": "data.relationships[type=author].attributes.name"
+      },
+      "artist": {
+        "jsonPath": "data.relationships[type=artist].attributes.name"
+      },
+      "status": {
+        "jsonPath": "data.attributes.status"
+      },
+      "genres": {
+        "jsonPath": "data.attributes.tags[].attributes.name.en",
+        "joinAll": ", "
+      }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/chapter?manga={{mangaSlug}}&groups[]=4bd5fd9a-ee2f-40ae-8551-28e49be30cd2&translatedLanguage[]=fr&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&includeEmptyPages=0&includeExternalUrl=0&order[chapter]=desc&limit=100",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "excludeIf": [
+      {
+        "field": "attributes.pages",
+        "equals": 0
+      },
+      {
+        "field": "attributes.externalUrl",
+        "truthy": true
+      }
+    ],
+    "sortByNumber": "desc",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{attributes.chapter}} – {{attributes.title}}",
+        "replace": [
+          {
+            "pattern": "\\s*–\\s*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "https://mangadex.org/chapter/{{id}}"
+      },
+      "date": {
+        "jsonPath": "attributes.publishAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "attributes.chapter"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.mangadex.org/at-home/server/{{chapterSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapter.data",
+    "imageUrl": {
+      "jsonTemplate": "{{baseUrl}}/data/{{chapter.hash}}/{{_item}}"
+    }
+  }
+}

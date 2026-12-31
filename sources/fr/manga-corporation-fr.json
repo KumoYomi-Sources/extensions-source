@@ -1,0 +1,8 @@
+{
+  "id": "manga-corporation-fr",
+  "name": "Manga-Corporation",
+  "lang": "fr",
+  "extends": "pizzareader",
+  "baseUrl": "https://manga-corporation.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mangacorporation/res/mipmap-xxxhdpi/ic_launcher.png"
+}

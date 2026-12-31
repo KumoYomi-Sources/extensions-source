@@ -1,0 +1,8 @@
+{
+  "id": "blossom-scans-fr",
+  "name": "Blossom Scans",
+  "lang": "fr",
+  "extends": "blossomscans",
+  "baseUrl": "https://blossom-scans.fr",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/blossomscans/res/mipmap-xxxhdpi/ic_launcher.png"
+}

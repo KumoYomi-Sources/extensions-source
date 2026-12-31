@@ -1,0 +1,8 @@
+{
+  "id": "fmteam-fr",
+  "name": "FMTEAM",
+  "lang": "fr",
+  "extends": "pizzareader",
+  "baseUrl": "https://fmteam.fr",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/fmteam/res/mipmap-xxxhdpi/ic_launcher.png"
+}

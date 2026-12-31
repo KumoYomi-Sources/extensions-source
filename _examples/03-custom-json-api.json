@@ -1,0 +1,81 @@
+{
+  "id": "example-json-api-en",
+  "name": "Example JSON API",
+  "lang": "en",
+  "baseUrl": "https://example.invalid",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series",
+      "queryParams": { "page": "{{page}}", "limit": "24" },
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": { "jsonPath": "title" },
+      "url": { "jsonPath": "slug", "prefix": "{{baseUrl}}/series/" },
+      "cover": { "jsonPath": "coverUrl", "absoluteUrl": true }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "limit",
+      "pagePath": "page",
+      "pageSize": 24
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "clientFilterFields": ["title", "altTitles", "author"],
+    "clientPaginate": true,
+    "pageSize": 24,
+    "fields": {
+      "title": { "jsonPath": "title" },
+      "url": { "jsonPath": "slug", "prefix": "{{baseUrl}}/series/" },
+      "cover": { "jsonPath": "coverUrl", "absoluteUrl": true }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": { "jsonPath": "series.title" },
+      "cover": { "jsonPath": "series.coverUrl", "absoluteUrl": true },
+      "author": { "jsonPath": "series.author" },
+      "description": { "jsonPath": "series.description" },
+      "genres": { "jsonPath": "series.genres", "joinAll": ", " },
+      "status": { "jsonPath": "series.status" }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapters",
+    "sortByNumber": "desc",
+    "fields": {
+      "title": { "jsonTemplate": "Chapter {{number}} - {{title}}" },
+      "url": { "jsonTemplate": "{{baseUrl}}/read/{{mangaSlug}}/{{slug}}" },
+      "chapterNumber": { "jsonPath": "number" },
+      "date": { "jsonPath": "publishedAt" }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/chapters/{{chapterSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "pages",
+    "imageUrl": { "jsonPath": "url", "absoluteUrl": true }
+  }
+}

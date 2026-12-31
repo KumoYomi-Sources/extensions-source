@@ -1,0 +1,53 @@
+{
+  "id": "example-script-json-en",
+  "name": "Example Hydration Script",
+  "lang": "en",
+  "baseUrl": "https://example.invalid",
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "json",
+      "scriptJson": {
+        "selector": "script#__NEXT_DATA__"
+      }
+    },
+    "fields": {
+      "title": { "jsonPath": "props.pageProps.series.title" },
+      "cover": { "jsonPath": "props.pageProps.series.cover", "absoluteUrl": true },
+      "description": { "jsonPath": "props.pageProps.series.synopsis" },
+      "genres": { "jsonPath": "props.pageProps.series.tags", "joinAll": ", " },
+      "status": { "jsonPath": "props.pageProps.series.status" }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "json",
+      "scriptJson": {
+        "selector": "script#__NEXT_DATA__"
+      }
+    },
+    "itemsPath": "props.pageProps.chapters",
+    "sortByNumber": "desc",
+    "fields": {
+      "title": { "jsonTemplate": "Chapter {{num}}" },
+      "url": { "jsonTemplate": "{{baseUrl}}/chapter/{{slug}}" },
+      "chapterNumber": { "jsonPath": "num" },
+      "date": { "jsonPath": "createdAt" }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}",
+      "responseType": "json",
+      "scriptJson": {
+        "regex": "ts_reader\\.run\\((\\{[\\s\\S]*?\\})\\)\\s*;?"
+      }
+    },
+    "itemsPath": "sources.0.images",
+    "imageUrl": { "jsonPath": "", "absoluteUrl": true }
+  }
+}

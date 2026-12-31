@@ -1,0 +1,9 @@
+{
+  "id": "noble-scans-fr",
+  "name": "Noble Scans",
+  "lang": "fr",
+  "extends": "blossomscans",
+  "baseUrl": "https://noble-scans.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/noblescans/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nsfw": true
+}

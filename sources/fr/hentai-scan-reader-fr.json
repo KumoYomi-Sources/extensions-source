@@ -1,0 +1,9 @@
+{
+  "id": "hentai-scan-reader-fr",
+  "name": "Hentai Scan Reader",
+  "lang": "fr",
+  "extends": "scanreader",
+  "baseUrl": "https://hentai.scanreader.net",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/hentaiscanreader/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nsfw": true
+}

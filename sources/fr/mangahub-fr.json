@@ -1,0 +1,8 @@
+{
+  "id": "mangahub-fr",
+  "name": "MangaHub.fr",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://mangahub.fr",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mangahubfr/res/mipmap-xxxhdpi/ic_launcher.png"
+}

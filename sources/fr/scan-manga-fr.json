@@ -1,0 +1,171 @@
+{
+  "id": "scan-manga-fr",
+  "name": "Scan-Manga",
+  "lang": "fr",
+  "baseUrl": "https://m.scan-manga.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/TOP-Manga-Webtoon-47.html"
+    },
+    "itemSelector": "#carouselTOPContainer div.top, #liste_series div.image_listing, #liste_series div.image_manga",
+    "fields": {
+      "title": {
+        "selector": [
+          "a.atop",
+          "img"
+        ],
+        "attr": [
+          "text",
+          "alt",
+          "title"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a.atop",
+          "a[href*=\".html\"]:not([name])"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-original",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}"
+    },
+    "itemSelector": "#content_news .publi, article.top_body div.listing",
+    "fields": {
+      "title": {
+        "selector": [
+          "a.l_manga",
+          "a.nom_manga"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a.l_manga",
+          "a.nom_manga"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "src",
+          "data-original"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "https://bqj.scan-manga.com/search/quick.json?term={{encodedQuery}}",
+      "headers": {
+        "Content-Type": "application/json; charset=UTF-8"
+      },
+      "responseType": "json"
+    },
+    "itemsPath": "title",
+    "fields": {
+      "title": {
+        "jsonPath": "nom_match"
+      },
+      "url": {
+        "jsonPath": "url",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "jsonPath": "image",
+        "prefix": "https://static.scan-manga.com/img/manga/"
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": [
+          "meta[itemprop=name]",
+          "meta[property=\"og:title\"]"
+        ],
+        "attr": "content",
+        "replace": [
+          {
+            "pattern": "^Lire\\s+",
+            "replacement": ""
+          },
+          {
+            "pattern": "\\s+VF\\s*-.*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "cover": {
+        "selector": [
+          "meta[itemprop=image]",
+          "meta[property=\"og:image\"]"
+        ],
+        "attr": "content",
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": [
+          "div.titres_desc[itemprop=description]",
+          "[itemprop=description]"
+        ]
+      },
+      "author": {
+        "selector": "div[itemprop=author]"
+      },
+      "status": {
+        "selector": ".titres_souspart:has(div:containsOwn(Statut))",
+        "attr": "ownText"
+      }
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "itemSelector": "div.chapt_m:has(td.publimg a[href*=\"/lecture-en-ligne/\"]), div.chapitre_nom:has(a[href*=\"/lecture-en-ligne/\"])",
+    "fields": {
+      "title": {
+        "selector": [
+          "td.publimg span.i a",
+          "a[href*=\"/lecture-en-ligne/\"]"
+        ]
+      },
+      "url": {
+        "selector": [
+          "td.publimg span.i a",
+          "a[href*=\"/lecture-en-ligne/\"]"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "customPageDecoder": "scanmanga-lel"
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/scanmanga/res/mipmap-xxxhdpi/ic_launcher.png"
+}

@@ -1,0 +1,167 @@
+{
+  "id": "fuzzydoodle",
+  "name": "FuzzyDoodle HTML Theme",
+  "lang": "fr",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/manga?page={{page}}"
+    },
+    "itemSelector": "div#card-real",
+    "fields": {
+      "title": {
+        "selector": "h2.text-sm"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "data-lazy-src",
+          "data-cfsrc",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "ul.pagination > li:last-child:not(.pagination-disabled)"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/latest?page={{page}}"
+    },
+    "itemSelector": "div#card-real",
+    "fields": {
+      "title": {
+        "selector": "h2.text-sm"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "data-lazy-src",
+          "data-cfsrc",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "ul.pagination > li:last-child:not(.pagination-disabled)"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/manga?title={{encodedQuery}}&page={{page}}"
+    },
+    "itemSelector": "div#card-real",
+    "fields": {
+      "title": {
+        "selector": "h2.text-sm"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "data-lazy-src",
+          "data-cfsrc",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "ul.pagination > li:last-child:not(.pagination-disabled)"
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": "main > section > div h1, main > section > div h2"
+      },
+      "cover": {
+        "selector": "main > section > div div.relative img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": "p#description"
+      },
+      "genres": {
+        "selector": "div.flex > a.inline-block",
+        "joinAll": ", "
+      },
+      "author": {
+        "selector": "p:has(span:containsOwn(Auteur)) span.capitalize, p:has(span:containsOwn(Author)) span.capitalize"
+      },
+      "artist": {
+        "selector": "p:has(span:containsOwn(Artiste)) span.capitalize, p:has(span:containsOwn(Artist)) span.capitalize"
+      },
+      "status": {
+        "selector": "p:has(span:containsOwn(Statut)) span.capitalize, p:has(span:containsOwn(Status)) span.capitalize"
+      }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "ongoing": "ongoing",
+      "terminé": "completed",
+      "completed": "completed",
+      "hiatus": "hiatus",
+      "cancelled": "cancelled"
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "itemSelector": "div#chapters-list > a[href]",
+    "fields": {
+      "title": {
+        "selector": [
+          "#item-title",
+          "span"
+        ]
+      },
+      "url": {
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "date": {
+        "selector": "span.text-gray-500"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "itemSelector": "div#chapter-container > img",
+    "imageUrl": {
+      "attr": [
+        "data-src",
+        "data-lazy-src",
+        "data-cfsrc",
+        "src"
+      ],
+      "absoluteUrl": true
+    }
+  }
+}

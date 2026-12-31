@@ -1,0 +1,193 @@
+{
+  "id": "poseidon-scans-fr",
+  "name": "Poseidon Scans",
+  "lang": "fr",
+  "baseUrl": "https://poseidon-scans.net",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}",
+      "headers": {
+        "RSC": "1"
+      },
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "position",
+        "manga"
+      ]
+    },
+    "itemsPath": "",
+    "fields": {
+      "title": {
+        "jsonPath": "manga.title"
+      },
+      "url": {
+        "jsonPath": "manga.slug",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "manga.slug",
+        "prefix": "{{baseUrl}}/api/covers/",
+        "suffix": ".webp"
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/manga/lastchapters?limit=16&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/api/covers/",
+        "suffix": ".webp"
+      }
+    },
+    "pageSize": 16
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/series?search={{encodedQuery}}&page={{page}}"
+    },
+    "itemSelector": "div.grid a.block.group",
+    "fields": {
+      "title": {
+        "selector": "h2"
+      },
+      "url": {
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "attr": "href",
+        "regex": "/serie/([^/?#]+)",
+        "prefix": "{{baseUrl}}/api/covers/",
+        "suffix": ".webp"
+      }
+    },
+    "hasNextPageSelector": "nav[aria-label=Pagination] a:contains(Suivant)"
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "headers": {
+        "RSC": "1"
+      },
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "slug",
+        "chapters",
+        "categories"
+      ]
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "cover": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/api/covers/",
+        "suffix": ".webp"
+      },
+      "author": {
+        "jsonPath": "author"
+      },
+      "artist": {
+        "jsonPath": "artist"
+      },
+      "description": {
+        "jsonPath": "description"
+      },
+      "genres": {
+        "jsonPath": "categories",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "status"
+      }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "terminé": "completed",
+      "en pause": "hiatus",
+      "hiatus": "hiatus",
+      "annulé": "cancelled",
+      "abandonné": "cancelled"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "headers": {
+        "RSC": "1"
+      },
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "slug",
+        "chapters",
+        "categories"
+      ]
+    },
+    "itemsPath": "chapters",
+    "excludeIf": {
+      "field": "isPremium",
+      "truthy": true,
+      "unlessPastDateField": "premiumUntil"
+    },
+    "sortByNumber": "desc",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}",
+        "replace": [
+          {
+            "pattern": "\\s*-\\s*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/serie/{{mangaSlug}}/chapter/{{number}}"
+      },
+      "date": {
+        "jsonPath": "createdAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}",
+      "headers": {
+        "RSC": "1"
+      },
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "currentChapter",
+        "initialData"
+      ]
+    },
+    "itemsPath": "initialData.images",
+    "sortByField": "order",
+    "imageUrl": {
+      "jsonPath": "originalUrl",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/poseidonscans/res/mipmap-xxxhdpi/ic_launcher.png"
+}

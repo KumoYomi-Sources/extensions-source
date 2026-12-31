@@ -1,0 +1,182 @@
+{
+  "id": "dassou-scan-fr",
+  "name": "Dassou Scan",
+  "lang": "fr",
+  "baseUrl": "https://dassouscan.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/catalogue?tri=popular&page={{page}}"
+    },
+    "itemSelector": "article.dsc-cat-card, article.ap-rel",
+    "fields": {
+      "title": {
+        "selector": [
+          ".dsc-cat-card__title a",
+          "a.ap-rel__title"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a.dsc-cat-card__cover-link",
+          ".dsc-cat-card__title a",
+          "a.dsc-cat-card__open",
+          "a.ap-rel__cover",
+          "a.ap-rel__title"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": [
+          ".dsc-cat-card__cover img",
+          ".ap-rel__cover img"
+        ],
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.dsc-cat__pager-btn[href]:contains(Suivant)"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/catalogue?tri=latest&page={{page}}"
+    },
+    "itemSelector": "article.dsc-cat-card, article.ap-rel",
+    "fields": {
+      "title": {
+        "selector": [
+          ".dsc-cat-card__title a",
+          "a.ap-rel__title"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a.dsc-cat-card__cover-link",
+          ".dsc-cat-card__title a",
+          "a.dsc-cat-card__open",
+          "a.ap-rel__cover",
+          "a.ap-rel__title"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": [
+          ".dsc-cat-card__cover img",
+          ".ap-rel__cover img"
+        ],
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.dsc-cat__pager-btn[href]:contains(Suivant)"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/catalogue?q={{encodedQuery}}&page={{page}}"
+    },
+    "itemSelector": "article.dsc-cat-card, article.ap-rel",
+    "fields": {
+      "title": {
+        "selector": [
+          ".dsc-cat-card__title a",
+          "a.ap-rel__title"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a.dsc-cat-card__cover-link",
+          ".dsc-cat-card__title a",
+          "a.dsc-cat-card__open",
+          "a.ap-rel__cover",
+          "a.ap-rel__title"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": [
+          ".dsc-cat-card__cover img",
+          ".ap-rel__cover img"
+        ],
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.dsc-cat__pager-btn[href]:contains(Suivant)"
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": "h1"
+      },
+      "cover": {
+        "selector": ".dsc-mf__cover img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": ".dsc-mf__synopsis-text"
+      },
+      "genres": {
+        "selector": ".dsc-mf__tags a.dsc-mf__tag",
+        "joinAll": ", "
+      }
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "reverseOrder": true,
+    "itemSelector": "div.dsc-manga-chapter-block:not(:has(a[href*=\"/inscription/\"]))",
+    "fields": {
+      "title": {
+        "selector": [
+          ".chapter-title",
+          "a.dsc-manga-chapter-block__title-link"
+        ]
+      },
+      "url": {
+        "selector": "a.dsc-manga-chapter-block__title-link",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "date": {
+        "selector": ".chapter-info"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "itemSelector": "#dsc-chapter-reader-content .dsc-chapter-strip-img",
+    "imageUrl": {
+      "attr": [
+        "data-src",
+        "src"
+      ],
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/dassouscan/res/mipmap-xxxhdpi/ic_launcher.png"
+}

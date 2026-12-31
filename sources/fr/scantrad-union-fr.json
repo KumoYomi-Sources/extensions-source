@@ -1,0 +1,156 @@
+{
+  "id": "scantrad-union-fr",
+  "name": "Scantrad Union",
+  "lang": "fr",
+  "baseUrl": "https://scantrad-union.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/projets/"
+    },
+    "itemSelector": ".index-top3-a",
+    "fields": {
+      "title": {
+        "selector": ".index-top3-title",
+        "replace": [
+          {
+            "pattern": "^\\[Partenaire\\]\\s*",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": ".index-top3-bg",
+        "attr": "style",
+        "regex": "url\\(['\"]?([^'\")]+)['\"]?\\)",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}"
+    },
+    "itemSelector": ".dernieresmaj .colonne",
+    "fields": {
+      "title": {
+        "selector": "a.text-truncate",
+        "replace": [
+          {
+            "pattern": "^\\[Partenaire\\]\\s*",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "selector": "a.text-truncate",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img.attachment-thumbnail",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/?s={{encodedQuery}}&asp_active=1&p_asid=1&p_asp_data=YXNwX2dlbiU1QiU1RD10aXRsZSZjdXN0b21zZXQlNUIlNUQ9bWFuZ2E="
+    },
+    "itemSelector": "article.post-outer",
+    "fields": {
+      "title": {
+        "selector": "a.index-post-header-a",
+        "replace": [
+          {
+            "pattern": "^\\[Partenaire\\]\\s*",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "selector": "a.index-post-header-a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img.wp-post-image",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": ".projet-description h2"
+      },
+      "cover": {
+        "selector": ".projet-image img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": ".sContent"
+      },
+      "author": {
+        "selector": "div.project-details a[href*=auteur]",
+        "joinAll": ", "
+      }
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "itemSelector": ".links-projects li",
+    "fields": {
+      "title": {
+        "selector": [
+          ".chapter-number",
+          ".chapter-name"
+        ]
+      },
+      "url": {
+        "selector": ".btnlel",
+        "attr": "href",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "itemSelector": "#webtoon a img",
+    "imageUrl": {
+      "attr": [
+        "data-src",
+        "src"
+      ],
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/scantradunion/res/mipmap-xxxhdpi/ic_launcher.png"
+}

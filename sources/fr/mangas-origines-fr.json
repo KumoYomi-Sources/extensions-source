@@ -18,13 +18,21 @@
       "equals": 3
     },
     "clientSort": [
-      { "field": "7", "direction": "desc" },
-      { "field": "8", "direction": "desc" }
+      {
+        "field": "7",
+        "direction": "desc"
+      },
+      {
+        "field": "8",
+        "direction": "desc"
+      }
     ],
     "clientPaginate": true,
     "pageSize": 36,
     "fields": {
-      "title": { "jsonPath": "1" },
+      "title": {
+        "jsonPath": "1"
+      },
       "url": {
         "jsonPath": "2",
         "prefix": "{{baseUrl}}/manga/",
@@ -57,12 +65,17 @@
       "equals": 3
     },
     "clientSort": [
-      { "field": "12", "direction": "desc" }
+      {
+        "field": "12",
+        "direction": "desc"
+      }
     ],
     "clientPaginate": true,
     "pageSize": 36,
     "fields": {
-      "title": { "jsonPath": "1" },
+      "title": {
+        "jsonPath": "1"
+      },
       "url": {
         "jsonPath": "2",
         "prefix": "{{baseUrl}}/manga/",
@@ -94,15 +107,26 @@
       "field": "5",
       "equals": 3
     },
-    "clientFilterFields": ["1", "13"],
+    "clientFilterFields": [
+      "1",
+      "13"
+    ],
     "clientSort": [
-      { "field": "7", "direction": "desc" },
-      { "field": "8", "direction": "desc" }
+      {
+        "field": "7",
+        "direction": "desc"
+      },
+      {
+        "field": "8",
+        "direction": "desc"
+      }
     ],
     "clientPaginate": true,
     "pageSize": 36,
     "fields": {
-      "title": { "jsonPath": "1" },
+      "title": {
+        "jsonPath": "1"
+      },
       "url": {
         "jsonPath": "2",
         "prefix": "{{baseUrl}}/manga/",
@@ -130,7 +154,9 @@
       "responseType": "json"
     },
     "fields": {
-      "title": { "jsonPath": "s.t" },
+      "title": {
+        "jsonPath": "s.t"
+      },
       "cover": {
         "jsonPath": "s.couv",
         "replace": [
@@ -171,7 +197,9 @@
           }
         ]
       },
-      "status": { "jsonPath": "s.statut" }
+      "status": {
+        "jsonPath": "s.statut"
+      }
     },
     "statusMap": {
       "on-going": "ongoing",
@@ -204,7 +232,9 @@
       "url": {
         "jsonTemplate": "{{baseUrl}}/manga/{{mangaSlug}}/{{slug}}/"
       },
-      "date": { "jsonPath": "date" }
+      "date": {
+        "jsonPath": "date"
+      }
     }
   },
   "pages": {
@@ -221,5 +251,6 @@
       "jsonPath": "u",
       "absoluteUrl": true
     }
-  }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mangasoriginesfr/res/mipmap-xxxhdpi/ic_launcher.png"
 }

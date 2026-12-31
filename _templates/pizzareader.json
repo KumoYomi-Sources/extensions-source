@@ -1,0 +1,146 @@
+{
+  "id": "pizzareader",
+  "name": "PizzaReader REST JSON API",
+  "lang": "fr",
+  "vars": {
+    "apiPath": "/api"
+  },
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}/comics",
+      "responseType": "json"
+    },
+    "itemsPath": "comics",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "url",
+        "prefix": "{{baseUrl}}"
+      },
+      "cover": {
+        "jsonPath": "thumbnail",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}/comics",
+      "responseType": "json"
+    },
+    "itemsPath": "comics",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "url",
+        "prefix": "{{baseUrl}}"
+      },
+      "cover": {
+        "jsonPath": "thumbnail",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}/search/{{encodedQuery}}",
+      "responseType": "json"
+    },
+    "itemsPath": "comics",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "url",
+        "prefix": "{{baseUrl}}"
+      },
+      "cover": {
+        "jsonPath": "thumbnail",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}{{mangaPath}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "comic.title"
+      },
+      "cover": {
+        "jsonPath": "comic.thumbnail",
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "comic.author"
+      },
+      "artist": {
+        "jsonPath": "comic.artist"
+      },
+      "description": {
+        "jsonPath": "comic.description"
+      },
+      "status": {
+        "jsonPath": "comic.status"
+      },
+      "genres": {
+        "jsonPath": "comic.genres",
+        "joinAll": ", "
+      }
+    },
+    "statusMap": {
+      "in cors": "ongoing",
+      "on goin": "ongoing",
+      "en cour": "ongoing",
+      "complet": "completed",
+      "conclus": "completed",
+      "terminé": "completed"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}{{mangaPath}}",
+      "responseType": "json"
+    },
+    "itemsPath": "comic.chapters",
+    "fields": {
+      "title": {
+        "jsonPath": "full_title"
+      },
+      "url": {
+        "jsonPath": "url",
+        "prefix": "{{baseUrl}}"
+      },
+      "date": {
+        "jsonPath": "published_on"
+      },
+      "chapterNumber": {
+        "jsonPath": "chapter"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}{{vars.apiPath}}{{chapterPath}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapter.pages",
+    "imageUrl": {
+      "jsonPath": "",
+      "absoluteUrl": true
+    }
+  }
+}

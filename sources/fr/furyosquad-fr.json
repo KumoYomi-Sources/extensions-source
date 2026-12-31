@@ -1,0 +1,125 @@
+{
+  "id": "furyosquad-fr",
+  "name": "FuryoSquad",
+  "lang": "fr",
+  "baseUrl": "https://www.furyosociety.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/mangas"
+    },
+    "itemSelector": "div#fs-tous div.fs-card-body",
+    "fields": {
+      "title": {
+        "selector": "span.fs-comic-title a"
+      },
+      "url": {
+        "selector": "div.fs-card-img-container a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "div.fs-card-img-container img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}"
+    },
+    "itemSelector": "table.table-striped tr",
+    "fields": {
+      "title": {
+        "selector": "span.fs-comic-title a"
+      },
+      "url": {
+        "selector": "span.fs-comic-title a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img.fs-chap-img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": "h1.fs-comic-title"
+      },
+      "cover": {
+        "selector": "img.comic-cover",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": "div.fs-comic-description"
+      },
+      "author": {
+        "selector": "div.comic-info p.fs-comic-label",
+        "labelMatch": [
+          "scénario",
+          "scenario",
+          "auteur"
+        ]
+      },
+      "genres": {
+        "selector": "div.comic-info p.fs-comic-label",
+        "labelMatch": [
+          "genre",
+          "genres"
+        ]
+      }
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "itemSelector": "div.fs-chapter-list div.element",
+    "fields": {
+      "title": {
+        "selector": "div.title a"
+      },
+      "url": {
+        "selector": "div.title a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "date": {
+        "selector": "div.meta_r"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "itemSelector": "div.fs-read img[id]",
+    "imageUrl": {
+      "attr": [
+        "data-src",
+        "src"
+      ],
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/furyosquad/res/mipmap-xxxhdpi/ic_launcher.png"
+}

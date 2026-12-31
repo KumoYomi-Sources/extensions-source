@@ -1,0 +1,11 @@
+{
+  "id": "example-madara-fr",
+  "name": "Example Scans",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://example.invalid",
+  "iconUrl": "https://example.invalid/favicon.ico",
+  "vars": {
+    "mangaSubString": "manga"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "pantheon-scan-fr",
+  "name": "Pantheon Scan",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://pantheon-scan.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/pantheonscan/res/mipmap-xxxhdpi/ic_launcher.png",
+  "chapters": {
+    "fallbackInline": true
+  }
+}

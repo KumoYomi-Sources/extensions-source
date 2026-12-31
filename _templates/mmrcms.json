@@ -1,0 +1,167 @@
+{
+  "id": "mmrcms",
+  "name": "MMRCMS Manga Theme",
+  "lang": "fr",
+  "vars": {
+    "itemPath": "manga"
+  },
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/filterList?page={{page}}&sortBy=views&asc=false"
+    },
+    "itemSelector": "div.media",
+    "fields": {
+      "title": {
+        "selector": ".media-heading a, .manga-heading a"
+      },
+      "url": {
+        "selector": ".media-heading a, .manga-heading a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": ".pagination a[rel=next]"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/latest-release?page={{page}}"
+    },
+    "itemSelector": "div.mangalist div.manga-item",
+    "fields": {
+      "title": {
+        "selector": "h3 a, a"
+      },
+      "url": {
+        "selector": "h3 a, a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": ".pagination a[rel=next]"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/search?query={{encodedQuery}}",
+      "responseType": "json"
+    },
+    "itemsPath": "suggestions",
+    "fields": {
+      "title": {
+        "jsonPath": "value"
+      },
+      "url": {
+        "jsonPath": "data",
+        "prefix": "{{baseUrl}}/{{vars.itemPath}}/"
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": ".listmanga-header, .widget-title, h2"
+      },
+      "cover": {
+        "selector": ".row img.img-responsive",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": ".row .well p, .row .well",
+        "joinAll": "\n"
+      },
+      "author": {
+        "selector": ".row .dl-horizontal dt",
+        "labelMatch": [
+          "auteur",
+          "author"
+        ]
+      },
+      "artist": {
+        "selector": ".row .dl-horizontal dt",
+        "labelMatch": [
+          "artiste",
+          "artist"
+        ]
+      },
+      "genres": {
+        "selector": ".row .dl-horizontal dt",
+        "labelMatch": [
+          "catégories",
+          "categories",
+          "genres"
+        ]
+      },
+      "status": {
+        "selector": ".row .dl-horizontal dt",
+        "labelMatch": [
+          "statut",
+          "status"
+        ]
+      }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "ongoing": "ongoing",
+      "complet": "completed",
+      "complete": "completed",
+      "terminé": "completed"
+    }
+  },
+  "chapters": {
+    "fallbackInline": true,
+    "itemSelector": "ul.chapters > li:not(.btn)",
+    "fields": {
+      "title": {
+        "selector": ".chapter-title-rtl a, .chapter-title-rtl"
+      },
+      "url": {
+        "selector": ".chapter-title-rtl a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "date": {
+        "selector": ".date-chapter-title-rtl"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "itemSelector": "#all > img.img-responsive",
+    "imageUrl": {
+      "attr": [
+        "data-src",
+        "src"
+      ],
+      "absoluteUrl": true
+    }
+  }
+}

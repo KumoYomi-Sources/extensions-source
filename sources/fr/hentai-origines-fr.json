@@ -1,0 +1,12 @@
+{
+  "id": "hentai-origines-fr",
+  "name": "Hentai Origines",
+  "lang": "fr",
+  "extends": "origines",
+  "baseUrl": "https://hentai-origines.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/hentaiorigines/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nsfw": true,
+  "vars": {
+    "mangaPath": "manga"
+  }
+}

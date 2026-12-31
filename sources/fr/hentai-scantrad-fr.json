@@ -1,0 +1,24 @@
+{
+  "id": "hentai-scantrad-fr",
+  "name": "Hentai-Scantrad",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://hentai-scantrad.org",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/hentaiscantrad/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nsfw": true,
+  "mangaDetails": {
+    "fields": {
+      "title": {
+        "selector": [
+          "div.post-title h1",
+          "div.post-title h3",
+          "#manga-title > h1",
+          "h1"
+        ]
+      },
+      "status": {
+        "selector": "div.summary-heading:contains(État) + .summary-content"
+      }
+    }
+  }
+}

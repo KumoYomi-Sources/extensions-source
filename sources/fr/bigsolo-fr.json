@@ -1,0 +1,151 @@
+{
+  "id": "bigsolo-fr",
+  "name": "BigSolo",
+  "lang": "fr",
+  "baseUrl": "https://bigsolo.org",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series",
+      "responseType": "json"
+    },
+    "itemsPath": "reco",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover.url_hq",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series",
+      "responseType": "json"
+    },
+    "itemsPath": "series",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover.url_hq",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series",
+      "responseType": "json"
+    },
+    "itemsPath": "series",
+    "clientFilterFields": [
+      "title",
+      "alt_titles",
+      "slug",
+      "author"
+    ],
+    "clientPaginate": true,
+    "pageSize": 36,
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover.url_hq",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "cover": {
+        "jsonPath": "cover.url_hq",
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "author"
+      },
+      "artist": {
+        "jsonPath": "artist"
+      },
+      "description": {
+        "jsonPath": "description"
+      },
+      "genres": {
+        "jsonPath": "tags",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "status"
+      }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "finis": "completed",
+      "fini": "completed"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapters",
+    "objectEntriesKeyField": "_chapterNum",
+    "reverseOrder": true,
+    "fields": {
+      "title": {
+        "jsonTemplate": "Ch. {{_chapterNum}} – {{title}}"
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/manga/{{mangaSlug}}/{{_chapterNum}}"
+      },
+      "date": {
+        "jsonPath": "timestamp"
+      },
+      "chapterNumber": {
+        "jsonPath": "_chapterNum"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/data/series/{{chapterParentSlug}}/{{chapterSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "images",
+    "imageUrl": {
+      "jsonPath": "",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/bigsolo/res/mipmap-xxxhdpi/ic_launcher.png"
+}

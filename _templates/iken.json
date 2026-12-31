@@ -1,0 +1,225 @@
+{
+  "id": "iken",
+  "name": "Iken REST JSON Theme",
+  "lang": "en",
+  "warmupUrl": "{{baseUrl}}",
+  "vars": {
+    "apiUrl": ""
+  },
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/query?perPage=18&orderBy=totalViews&orderDirection=desc&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "posts",
+    "excludeIf": [
+      {
+        "field": "isNovel",
+        "truthy": true
+      },
+      {
+        "field": "seriesType",
+        "equals": "NOVEL"
+      }
+    ],
+    "fields": {
+      "title": {
+        "jsonPath": "postTitle"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/series/"
+      },
+      "cover": {
+        "jsonPath": "featuredImage",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalCount",
+      "pageSize": 18
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/query?perPage=18&orderBy=lastChapterAddedAt&orderDirection=desc&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "posts",
+    "excludeIf": [
+      {
+        "field": "isNovel",
+        "truthy": true
+      },
+      {
+        "field": "seriesType",
+        "equals": "NOVEL"
+      }
+    ],
+    "fields": {
+      "title": {
+        "jsonPath": "postTitle"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/series/"
+      },
+      "cover": {
+        "jsonPath": "featuredImage",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalCount",
+      "pageSize": 18
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/query?perPage=18&searchTerm={{encodedQuery}}&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "posts",
+    "excludeIf": [
+      {
+        "field": "isNovel",
+        "truthy": true
+      },
+      {
+        "field": "seriesType",
+        "equals": "NOVEL"
+      }
+    ],
+    "fields": {
+      "title": {
+        "jsonPath": "postTitle"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/series/"
+      },
+      "cover": {
+        "jsonPath": "featuredImage",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalCount",
+      "pageSize": 18
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/post?postSlug={{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "post.postTitle"
+      },
+      "cover": {
+        "jsonPath": "post.featuredImage",
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "post.author"
+      },
+      "artist": {
+        "jsonPath": "post.artist"
+      },
+      "description": {
+        "jsonPath": "post.postContent"
+      },
+      "genres": {
+        "jsonPath": "post.genres",
+        "joinAll": ", "
+      },
+      "altTitles": {
+        "jsonPath": "post.alternativeTitles"
+      },
+      "status": {
+        "jsonPath": "post.seriesStatus"
+      }
+    },
+    "statusMap": {
+      "ongoing": "ongoing",
+      "coming_soon": "ongoing",
+      "mass_released": "ongoing",
+      "completed": "completed",
+      "cancelled": "cancelled",
+      "dropped": "cancelled"
+    }
+  },
+  "chapters": {
+    "extractVarsFromDetails": {
+      "postId": {
+        "jsonPath": "post.id"
+      }
+    },
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/chapters?postId={{vars.postId}}&skip=0&take=999&order=desc",
+      "responseType": "json"
+    },
+    "fallbackInline": true,
+    "itemsPath": "post.chapters",
+    "excludeIf": [
+      {
+        "field": "isLocked",
+        "truthy": true
+      },
+      {
+        "field": "isTimeLocked",
+        "truthy": true
+      },
+      {
+        "field": "isPermanentlyLocked",
+        "truthy": true
+      },
+      {
+        "field": "isShortLinkLocked",
+        "truthy": true
+      },
+      {
+        "field": "price",
+        "gt": 0
+      }
+    ],
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapter {{number}} - {{title}}",
+        "replace": [
+          {
+            "pattern": "\\s*-\\s*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/series/{{mangaSlug}}/{{slug}}?id={{id}}"
+      },
+      "date": {
+        "jsonPath": "createdAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{vars.apiUrl}}/api/chapter?chapterId={{chapterQueryId}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapter.images",
+    "imageUrl": {
+      "jsonPath": "url",
+      "absoluteUrl": true
+    }
+  }
+}

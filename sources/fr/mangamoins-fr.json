@@ -17,7 +17,10 @@
         "decodeHtmlEntities": true
       },
       "url": {
-        "jsonPath": ["slug", "mangaSlug"],
+        "jsonPath": [
+          "slug",
+          "mangaSlug"
+        ],
         "prefix": "{{baseUrl}}/manga/"
       },
       "cover": {
@@ -43,7 +46,10 @@
         "decodeHtmlEntities": true
       },
       "url": {
-        "jsonPath": ["mangaSlug", "slug"],
+        "jsonPath": [
+          "mangaSlug",
+          "slug"
+        ],
         "prefix": "{{baseUrl}}/manga/"
       },
       "cover": {
@@ -81,7 +87,10 @@
         "decodeHtmlEntities": true
       },
       "url": {
-        "jsonPath": ["slug", "mangaSlug"],
+        "jsonPath": [
+          "slug",
+          "mangaSlug"
+        ],
         "prefix": "{{baseUrl}}/manga/"
       },
       "cover": {
@@ -201,7 +210,9 @@
       "baseUrlJsonPath": "pagesBaseUrl",
       "padStart": 2,
       "extension": "webp",
-      "stripSuffixes": ["_b"],
+      "stripSuffixes": [
+        "_b"
+      ],
       "stripTokensFromScript": {
         "url": "{{baseUrl}}/includes/components/js/reader.js",
         "regexes": [
@@ -209,8 +220,12 @@
           "['\"]([^'\"]*)['\"]"
         ],
         "minLength": 3,
-        "fallbackTokens": ["a1f", "Z0_9"]
+        "fallbackTokens": [
+          "a1f",
+          "Z0_9"
+        ]
       }
     }
-  }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mangamoins/res/mipmap-xxxhdpi/ic_launcher.png"
 }

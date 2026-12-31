@@ -1,0 +1,156 @@
+{
+  "id": "punk-records-fr",
+  "name": "Punk Records",
+  "lang": "fr",
+  "baseUrl": "https://punkrecordz.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?sort=popular&page={{page}}&perPage=24",
+      "responseType": "json"
+    },
+    "itemsPath": "items",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverUrl",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalPages",
+      "pagePath": "page",
+      "pageSize": 1
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?sort=updated&page={{page}}&perPage=24",
+      "responseType": "json"
+    },
+    "itemsPath": "items",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverUrl",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalPages",
+      "pagePath": "page",
+      "pageSize": 1
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/search?q={{encodedQuery}}&page={{page}}&perPage=24",
+      "responseType": "json"
+    },
+    "itemsPath": "items",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverUrl",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "totalPages",
+      "pagePath": "page",
+      "pageSize": 1
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "manga.title"
+      },
+      "cover": {
+        "jsonPath": [
+          "manga.coverFullUrl",
+          "manga.coverUrl"
+        ],
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "manga.author"
+      },
+      "artist": {
+        "jsonPath": "manga.artist"
+      },
+      "description": {
+        "jsonPath": "manga.description"
+      },
+      "genres": {
+        "jsonPath": "manga.genres",
+        "joinAll": ", "
+      }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapters",
+    "reverseOrder": true,
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/{{mangaSlug}}/"
+      },
+      "date": {
+        "jsonPath": "publishedAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/{{chapterParentSlug}}/chapters/{{chapterSlug}}/reader",
+      "responseType": "json"
+    },
+    "itemsPath": "pages",
+    "imageUrl": {
+      "jsonPath": [
+        "coloredUrl",
+        "url"
+      ],
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/punkrecords/res/mipmap-xxxhdpi/ic_launcher.png"
+}

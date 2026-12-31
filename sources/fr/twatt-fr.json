@@ -1,0 +1,88 @@
+{
+  "id": "twatt-fr",
+  "name": "Twatt",
+  "lang": "fr",
+  "baseUrl": "https://twatt.fr",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/projects",
+      "responseType": "json"
+    },
+    "itemsPath": "projects",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "id",
+        "prefix": "{{baseUrl}}/serie/"
+      },
+      "cover": {
+        "jsonPath": "coverImage",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "project.title"
+      },
+      "cover": {
+        "jsonPath": "project.coverImage",
+        "absoluteUrl": true
+      },
+      "description": {
+        "jsonPath": "project.description"
+      },
+      "genres": {
+        "jsonPath": "project.genre"
+      },
+      "status": {
+        "jsonPath": "project.status"
+      }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapters",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}"
+      },
+      "url": {
+        "jsonPath": "id",
+        "prefix": "{{baseUrl}}/chapitre/"
+      },
+      "date": {
+        "jsonPath": "releasedAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/chapters/{{chapterSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapter.images",
+    "imageUrl": {
+      "jsonPath": "",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/twatt/res/mipmap-xxxhdpi/ic_launcher.png"
+}

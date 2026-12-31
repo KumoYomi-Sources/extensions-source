@@ -1,0 +1,8 @@
+{
+  "id": "manga-scantrad-fr",
+  "name": "Manga-Scantrad",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://manga-scantrad.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mangascantrad/res/mipmap-xxxhdpi/ic_launcher.png"
+}

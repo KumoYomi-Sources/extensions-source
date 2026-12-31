@@ -1,6 +1,6 @@
 {
   "id": "mangathemesia",
-  "name": "Modèle MangaThemesia / MangaStream",
+  "name": "MangaThemesia WordPress Theme",
   "lang": "fr",
   "vars": {
     "mangaUrlDirectory": "manga"
@@ -8,18 +8,17 @@
   "popular": {
     "request": {
       "method": "GET",
-      "url": "{{baseUrl}}/{{vars.mangaUrlDirectory}}/",
-      "queryParams": {
-        "page": "{{page}}",
-        "order": "popular"
-      }
+      "url": "{{baseUrl}}/{{vars.mangaUrlDirectory}}/?page={{page}}&order=popular"
     },
-    "itemSelector": ".bs .bsx",
-    "hasNextPageSelector": "a.next.page-numbers, .hpage a.r",
+    "itemSelector": "div.listupd div.bsx, .utao .uta, .listo .bsx",
     "fields": {
       "title": {
-        "selector": "a",
-        "attr": ["title", "text"]
+        "selector": [
+          "div.tt",
+          ".title",
+          "a[title]",
+          "a"
+        ]
       },
       "url": {
         "selector": "a",
@@ -28,30 +27,32 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
-      },
-      "latestChapter": {
-        "selector": ".epxs",
-        "attr": "text"
       }
-    }
+    },
+    "hasNextPageSelector": "div.pagination .next, div.hpage a.r, a.next"
   },
   "latest": {
     "request": {
       "method": "GET",
-      "url": "{{baseUrl}}/{{vars.mangaUrlDirectory}}/",
-      "queryParams": {
-        "page": "{{page}}",
-        "order": "update"
-      }
+      "url": "{{baseUrl}}/{{vars.mangaUrlDirectory}}/?page={{page}}&order=update"
     },
-    "itemSelector": ".bs .bsx",
-    "hasNextPageSelector": "a.next.page-numbers, .hpage a.r",
+    "itemSelector": "div.listupd div.bsx, .utao .uta, .listo .bsx",
     "fields": {
       "title": {
-        "selector": "a",
-        "attr": ["title", "text"]
+        "selector": [
+          "div.tt",
+          ".title",
+          "a[title]",
+          "a"
+        ]
       },
       "url": {
         "selector": "a",
@@ -60,29 +61,32 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
-      },
-      "latestChapter": {
-        "selector": ".epxs",
-        "attr": "text"
       }
-    }
+    },
+    "hasNextPageSelector": "div.pagination .next, div.hpage a.r, a.next"
   },
   "search": {
     "request": {
       "method": "GET",
-      "url": "{{baseUrl}}/page/{{page}}/",
-      "queryParams": {
-        "s": "{{query}}"
-      }
+      "url": "{{baseUrl}}/page/{{page}}/?s={{encodedQuery}}"
     },
-    "itemSelector": ".bs .bsx",
-    "hasNextPageSelector": "a.next.page-numbers, .hpage a.r",
+    "itemSelector": "div.listupd div.bsx, .utao .uta, .listo .bsx",
     "fields": {
       "title": {
-        "selector": "a",
-        "attr": ["title", "text"]
+        "selector": [
+          "div.tt",
+          ".title",
+          "a[title]",
+          "a"
+        ]
       },
       "url": {
         "selector": "a",
@@ -91,10 +95,17 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
       }
-    }
+    },
+    "hasNextPageSelector": "div.pagination .next, div.hpage a.r, a.next"
   },
   "mangaDetails": {
     "request": {
@@ -103,43 +114,82 @@
     },
     "fields": {
       "title": {
-        "selector": "h1.entry-title",
-        "attr": "text"
+        "selector": [
+          "h1.entry-title",
+          ".ts-breadcrumb li:last-child span",
+          "h1"
+        ]
       },
       "cover": {
-        "selector": ".thumb img",
-        "attr": ["data-srcset", "srcset", "data-src", "src"],
+        "selector": [
+          ".infomanga > div[itemprop=image] img",
+          ".thumb img",
+          "meta[property=\"og:image\"]"
+        ],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "content",
+          "src"
+        ],
         "absoluteUrl": true
       },
       "author": {
-        "selector": ".imptdt, .fmed b",
-        "labelMatch": ["auteur", "author"],
-        "attr": "text"
+        "selector": [
+          ".imptdt:contains(Auteur) i",
+          ".fmed:has(b:contains(Auteur)) span",
+          ".imptdt:contains(Author) i",
+          ".fmed:has(b:contains(Author)) span"
+        ]
       },
-      "status": {
-        "selector": ".imptdt, .tsinfo .imptdt",
-        "labelMatch": ["statut", "status"],
-        "attr": "text"
+      "artist": {
+        "selector": [
+          ".imptdt:contains(Artiste) i",
+          ".fmed:has(b:contains(Artiste)) span",
+          ".imptdt:contains(Artist) i",
+          ".fmed:has(b:contains(Artist)) span"
+        ]
       },
       "description": {
-        "selector": ".entry-content[itemprop='description'] p, div[itemprop='description'] p",
-        "attr": "text",
-        "joinAll": "\n\n"
+        "selector": [
+          ".entry-content[itemprop=description]",
+          ".desc"
+        ],
+        "joinAll": "\n"
       },
       "genres": {
-        "selector": ".mgen a, span.mgen a",
-        "attr": "text",
+        "selector": ".mgen a, .seriestugenre a, div.gnr a",
         "joinAll": ", "
+      },
+      "status": {
+        "selector": [
+          ".imptdt:contains(Statut) i",
+          ".imptdt:contains(Status) i",
+          ".tsinfo .imptdt i"
+        ]
       }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "ongoing": "ongoing",
+      "terminé": "completed",
+      "completed": "completed",
+      "hiatus": "hiatus",
+      "en pause": "hiatus"
     }
   },
   "chapters": {
     "fallbackInline": true,
-    "itemSelector": "#chapterlist li",
+    "itemSelector": "#chapterlist li, div.bxcl li, div.cl li",
     "fields": {
       "title": {
-        "selector": "span.chapternum, .eph-num a",
-        "attr": "text"
+        "selector": [
+          "span.chapternum",
+          ".lch a",
+          "a"
+        ]
       },
       "url": {
         "selector": "a",
@@ -147,8 +197,10 @@
         "absoluteUrl": true
       },
       "date": {
-        "selector": "span.chapterdate",
-        "attr": "text"
+        "selector": [
+          "span.chapterdate",
+          ".rightoff"
+        ]
       }
     }
   },
@@ -157,9 +209,17 @@
       "method": "GET",
       "url": "{{chapterUrl}}"
     },
-    "itemSelector": "#readerarea img",
+    "scriptJson": {
+      "regex": "ts_reader\\.run\\((\\{[\\s\\S]*?\\})\\)\\s*;?",
+      "itemsPath": "sources.0.images"
+    },
+    "itemSelector": "div#readerarea img",
     "imageUrl": {
-      "attr": ["data-src", "data-lazy-src", "src"],
+      "attr": [
+        "data-src",
+        "data-lazy-src",
+        "src"
+      ],
       "absoluteUrl": true
     }
   }

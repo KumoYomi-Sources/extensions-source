@@ -1,0 +1,36 @@
+{
+  "id": "lelscan-vf-fr",
+  "name": "Lelscan-VF",
+  "lang": "fr",
+  "extends": "fuzzydoodle",
+  "baseUrl": "https://www.lelscanfr.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/lelscanvf/res/mipmap-xxxhdpi/ic_launcher.png",
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/?page={{page}}"
+    },
+    "itemSelector": "section:has(h2:containsOwn(Chapitres récents)) div#card-real, section:has(h2:containsOwn(Recent Chapters)) div#card-real, div#card-real",
+    "fields": {
+      "title": {
+        "selector": "h2.text-sm"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-src",
+          "data-lazy-src",
+          "data-cfsrc",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "ul.pagination > li:last-child:not(.pagination-disabled)"
+  }
+}

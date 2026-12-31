@@ -1,0 +1,31 @@
+{
+  "id": "sushi-scan-fr",
+  "name": "Sushi-Scan",
+  "lang": "fr",
+  "extends": "mangathemesia",
+  "baseUrl": "https://sushiscan.net",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/sushiscan/res/mipmap-xxxhdpi/ic_launcher.png",
+  "vars": {
+    "mangaUrlDirectory": "catalogue"
+  },
+  "mangaDetails": {
+    "fields": {
+      "title": {
+        "selector": [
+          "h1.entry-title",
+          ".ts-breadcrumb li:last-child span",
+          "h1"
+        ]
+      },
+      "author": {
+        "selector": ".infotable tr:contains(Auteur) td:last-child"
+      },
+      "artist": {
+        "selector": ".infotable tr:contains(Dessinateur) td:last-child"
+      },
+      "status": {
+        "selector": ".infotable tr:contains(Statut) td:last-child"
+      }
+    }
+  }
+}

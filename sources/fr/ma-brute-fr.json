@@ -1,0 +1,119 @@
+{
+  "id": "ma-brute-fr",
+  "name": "Ma Brute",
+  "lang": "fr",
+  "extends": "madara",
+  "baseUrl": "https://mabrute.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/mabrute/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nsfw": true,
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/{{vars.mangaSubString}}/page/{{page}}/?m_orderby=views"
+    },
+    "itemSelector": ".mo2-archive-card",
+    "fields": {
+      "title": {
+        "selector": ".mo2-release-title"
+      },
+      "url": {
+        "selector": ".mo2-release-title",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/{{vars.mangaSubString}}/page/{{page}}/?m_orderby=latest"
+    },
+    "itemSelector": ".mo2-archive-card",
+    "fields": {
+      "title": {
+        "selector": ".mo2-release-title"
+      },
+      "url": {
+        "selector": ".mo2-release-title",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/page/{{page}}/?s={{encodedQuery}}&post_type=wp-manga"
+    },
+    "itemSelector": ".mo2-archive-card",
+    "fields": {
+      "title": {
+        "selector": ".mo2-release-title"
+      },
+      "url": {
+        "selector": ".mo2-release-title",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
+  },
+  "mangaDetails": {
+    "fields": {
+      "title": {
+        "selector": [
+          "div.post-title h1",
+          "div.post-title h3",
+          "#manga-title > h1",
+          "h1"
+        ]
+      },
+      "status": {
+        "selector": ".mo2-hd-status"
+      },
+      "cover": {
+        "selector": ".mo2-hd-cover img",
+        "attr": [
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  }
+}

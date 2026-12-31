@@ -1,0 +1,215 @@
+{
+  "id": "astralmanga-fr",
+  "name": "AstralManga",
+  "lang": "fr",
+  "baseUrl": "https://astral-manga.fr",
+  "vars": {
+    "cdnUrl": "https://cdn.astral-manga.fr"
+  },
+  "warmupUrl": "{{baseUrl}}/api/mangas?pageSize=1",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?page={{page}}&pageSize=12&sortBy=note&sortOrder=desc",
+      "responseType": "json"
+    },
+    "itemsPath": "mangas",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "urlId",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover.image.link",
+        "replace": [
+          {
+            "pattern": "^s3:/?",
+            "replacement": ""
+          }
+        ],
+        "prefix": "{{vars.cdnUrl}}/",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "pageSize": 12
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}"
+    },
+    "itemSelector": "h2:contains(Dernières sorties) + div > div",
+    "fields": {
+      "title": {
+        "selector": [
+          "a[href^=\"/manga/\"]:not(:has(img))",
+          "a.text-lg[href^=\"/manga/\"]"
+        ]
+      },
+      "url": {
+        "selector": [
+          "a[href^=\"/manga/\"]:not(:has(img))",
+          "a.text-lg[href^=\"/manga/\"]"
+        ],
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "srcset",
+          "src",
+          "data-src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas",
+      "queryParams": {
+        "page": "{{page}}",
+        "pageSize": "12",
+        "query": "{{query}}"
+      },
+      "responseType": "json"
+    },
+    "itemsPath": "mangas",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "urlId",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover.image.link",
+        "replace": [
+          {
+            "pattern": "^s3:/?",
+            "replacement": ""
+          }
+        ],
+        "prefix": "{{vars.cdnUrl}}/",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "pageSize": 12
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "urlId",
+        "chapters",
+        "authors"
+      ]
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "cover": {
+        "jsonPath": "cover.image.link",
+        "replace": [
+          {
+            "pattern": "^s3:/?",
+            "replacement": ""
+          }
+        ],
+        "prefix": "{{vars.cdnUrl}}/",
+        "absoluteUrl": true
+      },
+      "author": {
+        "jsonPath": "authors",
+        "joinAll": ", "
+      },
+      "artist": {
+        "jsonPath": "artists",
+        "joinAll": ", "
+      },
+      "description": {
+        "jsonPath": "description"
+      },
+      "genres": {
+        "jsonPath": "genres",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "status"
+      }
+    },
+    "statusMap": {
+      "on_going": "ongoing",
+      "completed": "completed",
+      "paused": "hiatus",
+      "aborted": "cancelled"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "urlId",
+        "chapters",
+        "authors"
+      ]
+    },
+    "itemsPath": "chapters",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{orderId}} - {{name}}",
+        "replace": [
+          {
+            "pattern": "\\s*-\\s*$",
+            "replacement": ""
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/manga/{{mangaSlug}}/chapter/{{id}}"
+      },
+      "date": {
+        "jsonPath": "publishDate"
+      },
+      "chapterNumber": {
+        "jsonPath": "orderId"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "orderId",
+        "images",
+        "mangaId"
+      ]
+    },
+    "itemsPath": "images",
+    "sortByField": "orderId",
+    "imageUrl": {
+      "jsonPath": "link",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/astralmanga/res/mipmap-xxxhdpi/ic_launcher.png"
+}

@@ -1,16 +1,18 @@
-## Description de la Pull Request
+## Pull Request Description
 
-- [ ] Ajout d'une nouvelle source dans `sources/<id>.json`
-- [ ] Mise à jour / correction d'une source existante
-- [ ] Ajout ou amélioration d'un modèle dans `_templates/<nom>.json`
+- [ ] Add a new independent source in `sources/<lang>/<id>.json`
+- [ ] Update / fix an existing source
+- [ ] Add or improve a shared template in `_templates/<name>.json`
 
-### Détails
-- **Site concerné :** (URL du site)
-- **Modèle utilisé (`extends`) :** (`origines`, `madara`, `mangathemesia`, ou `sur-mesure`)
-- **Langue :** (`fr`, `en`, ...)
+### Details
+- **Site URL:** (e.g. `https://example.com`)
+- **Template (`extends`):** (`madara`, `mangathemesia`, `origines`, `pizzareader`, `fuzzydoodle`, `mmrcms`, `scanreader`, `iken`, `blossomscans`, or `custom`)
+- **Language:** (`fr`, `en`, `es`, `zh`, ...)
+- **Rating:** (`SFW` / `18+` with `"nsfw": true`)
 
-### Checklist avant soumission
-- [ ] Le nom du fichier correspond exactement au champ `"id"` du JSON (`sources/<id>.json`)
-- [ ] Le champ `"baseUrl"` ne se termine **pas** par `/`
-- [ ] Testé localement dans KumoYomi (catalogue, recherche, fiche, chapitres, lecture des planches)
-- [ ] `node scripts/validate-and-build.mjs --check` passe sans erreur (pas besoin de modifier `index.json` manuellement : il est régénéré automatiquement après le merge !)
+### Checklist
+- [ ] Created as a single independent file (`node scripts/new-source.mjs ...` or copied from `_examples/`)
+- [ ] Filename matches `"id"` exactly (`sources/<lang>/<id>.json`), and folder matches `"lang"`
+- [ ] `"baseUrl"` does **not** end with `/`
+- [ ] Tested inside KumoYomi (**Sources & Repos** → **Import JSON** + **Inspect** debugger: catalogue, search, details, chapters, reader pages)
+- [ ] `node scripts/validate-and-build.mjs --check` passes (no need to edit `index.json`, `bundle.json`, or `README.md` manually — CI regenerates them after merge!)

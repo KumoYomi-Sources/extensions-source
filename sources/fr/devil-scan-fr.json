@@ -1,0 +1,170 @@
+{
+  "id": "devil-scan-fr",
+  "name": "Devil Scan",
+  "lang": "fr",
+  "baseUrl": "https://devilscan.com",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?sort=popular&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "series",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover_url",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageJsonPath": "has_more"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "series",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover_url",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageJsonPath": "has_more"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/series?search={{encodedQuery}}&page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "series",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "cover_url",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageJsonPath": "has_more"
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "json",
+      "scriptJson": {
+        "selector": "script[type=\"application/ld+json\"]",
+        "regex": "(\\{[\\s\\S]*\"ComicSeries\"[\\s\\S]*\\})"
+      }
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "name"
+      },
+      "cover": {
+        "jsonPath": "image",
+        "absoluteUrl": true
+      },
+      "description": {
+        "jsonPath": "description"
+      },
+      "author": {
+        "jsonPath": "author.name"
+      },
+      "artist": {
+        "jsonPath": "illustrator.name"
+      },
+      "genres": {
+        "jsonPath": "genre",
+        "joinAll": ", "
+      }
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "number",
+        "type",
+        "releaseDate"
+      ]
+    },
+    "itemsPath": "",
+    "excludeIf": {
+      "field": "type",
+      "equals": "PREMIUM"
+    },
+    "sortByNumber": "desc",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}",
+        "replace": [
+          {
+            "pattern": "\\s*-\\s*$",
+            "replacement": ""
+          },
+          {
+            "pattern": "^(Chapitre\\s+\\S+)\\s*-\\s*\\1$",
+            "replacement": "$1",
+            "flags": "i"
+          }
+        ]
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/read/{{mangaSlug}}/{{number}}"
+      },
+      "date": {
+        "jsonPath": "releaseDate"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "number",
+        "images"
+      ]
+    },
+    "findEntry": {
+      "matchField": "number",
+      "matchTemplate": "{{chapterSlug}}",
+      "itemsArrayField": "images"
+    },
+    "sortByField": "order",
+    "imageUrl": {
+      "jsonPath": "url",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/rimuscans/res/mipmap-xxxhdpi/ic_launcher.png"
+}

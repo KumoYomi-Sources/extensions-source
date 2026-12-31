@@ -1,0 +1,172 @@
+{
+  "id": "scanreader",
+  "name": "ScanReader Protected Theme",
+  "lang": "fr",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/bibliotheque/page/{{page}}/?sort=views"
+    },
+    "itemSelector": "div.manga-card",
+    "fields": {
+      "title": {
+        "selector": "h3"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-lazy-src",
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.pagination-next"
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/dernieres-sorties/page/{{page}}/"
+    },
+    "itemSelector": "div.manga-cover",
+    "fields": {
+      "title": {
+        "selector": "h3.manga-title-display, h3"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-lazy-src",
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageSelector": "a.pagination-next"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/?s={{encodedQuery}}&post_type=manga"
+    },
+    "itemSelector": "div.manga-card",
+    "fields": {
+      "title": {
+        "selector": "h3"
+      },
+      "url": {
+        "selector": "a",
+        "attr": "href",
+        "absoluteUrl": true
+      },
+      "cover": {
+        "selector": "img",
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-lazy-src",
+          "data-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      }
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{mangaUrl}}"
+    },
+    "fields": {
+      "title": {
+        "selector": "h1.manga-title"
+      },
+      "cover": {
+        "selector": [
+          "meta[property=\"og:image\"]",
+          "img.wp-post-image"
+        ],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "content",
+          "data-lazy-src",
+          "src"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "selector": "div.manga-content p",
+        "joinAll": "\n"
+      }
+    }
+  },
+  "chapters": {
+    "extractVarsFromDetails": {
+      "mangaId": {
+        "selector": "#secure-chapters-container",
+        "attr": "data-manga-id"
+      },
+      "nonce": {
+        "selector": "#secure-chapters-container",
+        "attr": "data-nonce"
+      }
+    },
+    "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
+      "formBody": {
+        "action": "load_protected_chapters_html",
+        "manga_id": "{{vars.mangaId}}",
+        "nonce": "{{vars.nonce}}"
+      },
+      "headers": {
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": "{{mangaUrl}}"
+      },
+      "responseType": "json-html",
+      "jsonHtmlPath": "data"
+    },
+    "fallbackInline": true,
+    "itemSelector": "a[href*=\"/chapitre/\"]",
+    "fields": {
+      "title": {
+        "selector": [
+          "h4",
+          "self"
+        ]
+      },
+      "url": {
+        "attr": "href",
+        "absoluteUrl": true
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}"
+    },
+    "scriptArrayRegex": "\"([A-Za-z0-9+/=]{20,})\"",
+    "imageUrl": {
+      "base64Reverse": true,
+      "absoluteUrl": true
+    }
+  }
+}

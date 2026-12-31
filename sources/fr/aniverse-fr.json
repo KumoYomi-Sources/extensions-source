@@ -1,0 +1,182 @@
+{
+  "id": "aniverse-fr",
+  "name": "Aniverse",
+  "lang": "fr",
+  "baseUrl": "https://aniverse.fr",
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/anime/search?media=manga&page={{page}}&pageSize=40",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "image",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "pageSize",
+      "pagePath": "page"
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/manga?page={{page}}",
+      "responseType": "json"
+    },
+    "itemsPath": "items",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "image",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageJsonPath": "hasNextPage"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/anime/search?media=manga&q={{encodedQuery}}&page={{page}}&pageSize=40",
+      "responseType": "json"
+    },
+    "itemsPath": "data",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "image",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "total",
+      "limitPath": "pageSize",
+      "pagePath": "page"
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/manga/{{mangaSlug}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "manga",
+        "chapters"
+      ]
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "manga.title.userPreferred"
+      },
+      "cover": {
+        "jsonPath": [
+          "manga.coverImage.extraLarge",
+          "manga.coverImage.large"
+        ],
+        "absoluteUrl": true
+      },
+      "description": {
+        "jsonPath": "manga.description",
+        "replace": [
+          {
+            "pattern": "<br\\s*/?>",
+            "replacement": "\n",
+            "flags": "gi"
+          }
+        ]
+      },
+      "author": {
+        "jsonPath": "manga.authors",
+        "joinAll": ", "
+      },
+      "artist": {
+        "jsonPath": "manga.artists",
+        "joinAll": ", "
+      },
+      "genres": {
+        "jsonPath": "manga.genres",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "manga.status"
+      }
+    },
+    "statusMap": {
+      "releasing": "ongoing",
+      "finished": "completed",
+      "hiatus": "hiatus",
+      "cancelled": "cancelled"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/manga/{{mangaSlug}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "manga",
+        "chapters"
+      ]
+    },
+    "itemsPath": "chapters",
+    "excludeIf": {
+      "field": "premiumUntil",
+      "futureDate": true
+    },
+    "reverseOrder": true,
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{number}} - {{title}}"
+      },
+      "url": {
+        "jsonTemplate": "{{baseUrl}}/read/{{mangaSlug}}/{{id}}"
+      },
+      "date": {
+        "jsonPath": "updatedAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "number"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{chapterUrl}}",
+      "responseType": "nextjs-flight",
+      "flightMatchKeys": [
+        "pages",
+        "locked"
+      ]
+    },
+    "itemsPath": "pages",
+    "imageUrl": {
+      "jsonPath": "src",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/aniverse/res/mipmap-xxxhdpi/ic_launcher.png"
+}

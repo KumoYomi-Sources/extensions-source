@@ -1,17 +1,14 @@
 {
   "id": "origines",
-  "name": "Modèle Origines (WordPress Child-Origines)",
+  "name": "Origines Madara Child Theme",
   "lang": "fr",
   "vars": {
-    "mangaPath": "oeuvre"
+    "mangaPath": "manga"
   },
   "popular": {
     "request": {
       "method": "POST",
       "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
       "formBody": {
         "action": "madara_child_catalogue",
         "s": "",
@@ -31,11 +28,9 @@
       "jsonHtmlPath": "data.html"
     },
     "itemSelector": "a.ori-card",
-    "hasNextPageJsonPath": "data.more",
     "fields": {
       "title": {
-        "selector": "span.ori-card-title",
-        "attr": "text"
+        "selector": "span.ori-card-title"
       },
       "url": {
         "attr": "href",
@@ -43,18 +38,21 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "src"
+        ],
         "absoluteUrl": true
       }
-    }
+    },
+    "hasNextPageJsonPath": "data.more"
   },
   "latest": {
     "request": {
       "method": "POST",
       "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
       "formBody": {
         "action": "madara_child_catalogue",
         "s": "",
@@ -74,11 +72,9 @@
       "jsonHtmlPath": "data.html"
     },
     "itemSelector": "a.ori-card",
-    "hasNextPageJsonPath": "data.more",
     "fields": {
       "title": {
-        "selector": "span.ori-card-title",
-        "attr": "text"
+        "selector": "span.ori-card-title"
       },
       "url": {
         "attr": "href",
@@ -86,18 +82,21 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "src"
+        ],
         "absoluteUrl": true
       }
-    }
+    },
+    "hasNextPageJsonPath": "data.more"
   },
   "search": {
     "request": {
       "method": "POST",
       "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
       "formBody": {
         "action": "madara_child_catalogue",
         "s": "{{query}}",
@@ -117,11 +116,9 @@
       "jsonHtmlPath": "data.html"
     },
     "itemSelector": "a.ori-card",
-    "hasNextPageJsonPath": "data.more",
     "fields": {
       "title": {
-        "selector": "span.ori-card-title",
-        "attr": "text"
+        "selector": "span.ori-card-title"
       },
       "url": {
         "attr": "href",
@@ -129,55 +126,63 @@
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "src"
+        ],
         "absoluteUrl": true
       }
-    }
+    },
+    "hasNextPageJsonPath": "data.more"
   },
   "mangaDetails": {
     "request": {
       "method": "GET",
-      "url": "{{mangaUrl}}"
+      "url": "{{baseUrl}}/{{vars.mangaPath}}/{{mangaSlug}}/"
     },
     "fields": {
       "title": {
-        "selector": "h1.ori-sr-title",
-        "attr": "text"
+        "selector": "h1.ori-sr-title"
       },
       "cover": {
         "selector": "div.ori-sr-cover img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "src"
+        ],
         "absoluteUrl": true
       },
       "author": {
         "selector": "div.ori-sr-infos dt",
-        "labelMatch": ["auteur", "scénario"],
-        "attr": "text"
+        "labelMatch": [
+          "auteur",
+          "scénario"
+        ]
       },
       "artist": {
         "selector": "div.ori-sr-infos dt",
-        "labelMatch": ["artiste", "dessin"],
-        "attr": "text"
-      },
-      "status": {
-        "selector": "div.ori-sr-infos dt",
-        "labelMatch": ["statut", "status"],
-        "attr": "text"
+        "labelMatch": [
+          "artiste",
+          "dessin"
+        ]
       },
       "description": {
         "selector": "div.ori-sr-syn-texte p",
-        "attr": "text",
-        "joinAll": "\n\n"
+        "joinAll": "\n"
       },
       "genres": {
         "selector": "div.ori-sr-genres a.ori-sr-genre",
-        "attr": "text",
         "joinAll": ", "
       },
-      "altTitles": {
+      "status": {
         "selector": "div.ori-sr-infos dt",
-        "labelMatch": ["nom alternatif", "alternative"],
-        "attr": "text"
+        "labelMatch": [
+          "statut"
+        ]
       }
     },
     "statusMap": {
@@ -191,7 +196,7 @@
   "chapters": {
     "request": {
       "method": "POST",
-      "url": "{{mangaUrlSlash}}ajax/chapters/",
+      "url": "{{baseUrl}}/{{vars.mangaPath}}/{{mangaSlug}}/ajax/chapters/",
       "headers": {
         "X-Requested-With": "XMLHttpRequest"
       }
@@ -200,8 +205,10 @@
     "itemSelector": "div.ori-chl-row",
     "fields": {
       "title": {
-        "selector": ["span.ori-chl-nom", "a.ori-chl-corps"],
-        "attr": "text"
+        "selector": [
+          "span.ori-chl-nom",
+          "a.ori-chl-corps"
+        ]
       },
       "url": {
         "selector": "a.ori-chl-corps",
@@ -210,21 +217,24 @@
       },
       "date": {
         "selector": "span.ori-chl-date",
-        "attr": ["title", "text"]
+        "attr": [
+          "title",
+          "text"
+        ]
       }
     }
   },
   "pages": {
     "request": {
       "method": "GET",
-      "url": "{{chapterUrl}}",
-      "queryParams": {
-        "style": "list"
-      }
+      "url": "{{chapterUrlSlash}}?style=list"
     },
-    "itemSelector": "div.reading-content img.wp-manga-chapter-img, div.page-break img",
+    "itemSelector": "div.reading-content img.wp-manga-chapter-img",
     "imageUrl": {
-      "attr": ["data-src", "data-lazy-src", "src"],
+      "attr": [
+        "data-src",
+        "src"
+      ],
       "absoluteUrl": true
     }
   }

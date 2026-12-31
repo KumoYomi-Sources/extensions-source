@@ -1,141 +1,119 @@
 {
   "id": "madara",
-  "name": "Modèle Madara (WordPress WP-Manga)",
+  "name": "Madara WordPress Theme",
   "lang": "fr",
   "vars": {
     "mangaSubString": "manga"
   },
   "popular": {
     "request": {
-      "method": "POST",
-      "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
-      "formBody": {
-        "action": "madara_load_more",
-        "page": "{{pageZero}}",
-        "template": "madara-core/content/content-archive",
-        "vars[paged]": "1",
-        "vars[template]": "archive",
-        "vars[posts_per_page]": "20",
-        "vars[post_type]": "wp-manga",
-        "vars[post_status]": "publish",
-        "vars[manga_archives_item_layout]": "big_thumbnail",
-        "vars[orderby]": "meta_value_num",
-        "vars[meta_key]": "_wp_manga_views",
-        "vars[order]": "DESC"
-      },
-      "responseType": "html"
+      "method": "GET",
+      "url": "{{baseUrl}}/{{vars.mangaSubString}}/page/{{page}}/?m_orderby=views"
     },
     "itemSelector": "div.page-item-detail, .manga__item, .c-tabs-item__content",
-    "pageSize": 20,
     "fields": {
       "title": {
-        "selector": ".post-title a",
-        "attr": "text"
+        "selector": [
+          ".post-title a",
+          ".post-title h3",
+          ".post-title h5",
+          "h3 a"
+        ]
       },
       "url": {
-        "selector": ".post-title a",
+        "selector": [
+          ".post-title a",
+          "a"
+        ],
         "attr": "href",
         "absoluteUrl": true
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
-      },
-      "latestChapter": {
-        "selector": ".chapter-item .chapter a, .latest-chap .chapter a",
-        "attr": "text"
       }
-    }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
   },
   "latest": {
     "request": {
-      "method": "POST",
-      "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
-      "formBody": {
-        "action": "madara_load_more",
-        "page": "{{pageZero}}",
-        "template": "madara-core/content/content-archive",
-        "vars[paged]": "1",
-        "vars[template]": "archive",
-        "vars[posts_per_page]": "20",
-        "vars[post_type]": "wp-manga",
-        "vars[post_status]": "publish",
-        "vars[manga_archives_item_layout]": "big_thumbnail",
-        "vars[orderby]": "meta_value_num",
-        "vars[meta_key]": "_latest_update",
-        "vars[order]": "DESC"
-      },
-      "responseType": "html"
+      "method": "GET",
+      "url": "{{baseUrl}}/{{vars.mangaSubString}}/page/{{page}}/?m_orderby=latest"
     },
     "itemSelector": "div.page-item-detail, .manga__item, .c-tabs-item__content",
-    "pageSize": 20,
     "fields": {
       "title": {
-        "selector": ".post-title a",
-        "attr": "text"
+        "selector": [
+          ".post-title a",
+          ".post-title h3",
+          ".post-title h5",
+          "h3 a"
+        ]
       },
       "url": {
-        "selector": ".post-title a",
+        "selector": [
+          ".post-title a",
+          "a"
+        ],
         "attr": "href",
         "absoluteUrl": true
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
-      },
-      "latestChapter": {
-        "selector": ".chapter-item .chapter a, .latest-chap .chapter a",
-        "attr": "text"
       }
-    }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
   },
   "search": {
     "request": {
-      "method": "POST",
-      "url": "{{baseUrl}}/wp-admin/admin-ajax.php",
-      "headers": {
-        "X-Requested-With": "XMLHttpRequest"
-      },
-      "formBody": {
-        "action": "madara_load_more",
-        "page": "{{pageZero}}",
-        "template": "madara-core/content/content-archive",
-        "vars[paged]": "1",
-        "vars[template]": "archive",
-        "vars[posts_per_page]": "20",
-        "vars[post_type]": "wp-manga",
-        "vars[post_status]": "publish",
-        "vars[manga_archives_item_layout]": "big_thumbnail",
-        "vars[s]": "{{query}}"
-      },
-      "responseType": "html"
+      "method": "GET",
+      "url": "{{baseUrl}}/page/{{page}}/?s={{encodedQuery}}&post_type=wp-manga"
     },
-    "itemSelector": "div.page-item-detail, .manga__item, .c-tabs-item__content",
-    "pageSize": 20,
+    "itemSelector": ".c-tabs-item__content, div.page-item-detail, div.row.c-tabs-item__content",
     "fields": {
       "title": {
-        "selector": ".post-title a",
-        "attr": "text"
+        "selector": [
+          ".post-title a",
+          ".post-title h3",
+          "h3 a"
+        ]
       },
       "url": {
-        "selector": ".post-title a",
+        "selector": [
+          ".post-title a",
+          "a"
+        ],
         "attr": "href",
         "absoluteUrl": true
       },
       "cover": {
         "selector": "img",
-        "attr": ["data-src", "data-lazy-src", "src"],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "src"
+        ],
         "absoluteUrl": true
       }
-    }
+    },
+    "hasNextPageSelector": "a.nextpostslink, .nav-previous a, a.next"
   },
   "mangaDetails": {
     "request": {
@@ -144,39 +122,71 @@
     },
     "fields": {
       "title": {
-        "selector": "div.post-title h1, div.post-title h3, #manga-title > h1",
-        "attr": ["ownText", "text"]
+        "selector": [
+          "div.post-title h1",
+          "div.post-title h3",
+          "#manga-title > h1",
+          "h1"
+        ]
       },
       "cover": {
-        "selector": "div.summary_image img",
-        "attr": ["data-srcset", "srcset", "data-src", "data-lazy-src", "src"],
+        "selector": [
+          "div.summary_image img",
+          "meta[property=\"og:image\"]"
+        ],
+        "attr": [
+          "data-srcset",
+          "srcset",
+          "data-src",
+          "data-lazy-src",
+          "content",
+          "src"
+        ],
         "absoluteUrl": true
       },
       "author": {
         "selector": "div.author-content > a, div.manga-authors > a",
-        "attr": "text",
         "joinAll": ", "
       },
       "artist": {
         "selector": "div.artist-content > a",
-        "attr": "text",
         "joinAll": ", "
-      },
-      "status": {
-        "selector": "div.post-content_item div.summary-heading",
-        "labelMatch": ["status", "statut", "état"],
-        "attr": "text"
       },
       "description": {
-        "selector": "div.description-summary div.summary__content p, div.summary__content",
-        "attr": "text",
-        "joinAll": "\n\n"
+        "selector": [
+          "div.description-summary div.summary__content",
+          "div.summary_content div.manga-excerpt",
+          "div.summary_content div.post-content_item > h5 + div"
+        ],
+        "joinAll": "\n"
       },
       "genres": {
-        "selector": "div.genres-content a",
-        "attr": "text",
+        "selector": "div.genres-content a, div.tags-content a",
         "joinAll": ", "
+      },
+      "altTitles": {
+        "selector": ".post-content_item:contains(Alt) .summary-content"
+      },
+      "status": {
+        "selector": [
+          ".post-content_item .summary-heading:contains(Statut) + .summary-content",
+          ".post-content_item .summary-heading:contains(État) + .summary-content",
+          ".post-content_item .summary-heading:contains(Status) + .summary-content",
+          "div.summary-content"
+        ]
       }
+    },
+    "statusMap": {
+      "en cours": "ongoing",
+      "ongoing": "ongoing",
+      "terminé": "completed",
+      "complet": "completed",
+      "completed": "completed",
+      "en pause": "hiatus",
+      "hiatus": "hiatus",
+      "abandonné": "cancelled",
+      "annulé": "cancelled",
+      "canceled": "cancelled"
     }
   },
   "chapters": {
@@ -191,8 +201,7 @@
     "itemSelector": "li.wp-manga-chapter",
     "fields": {
       "title": {
-        "selector": "a",
-        "attr": "text"
+        "selector": "a"
       },
       "url": {
         "selector": "a",
@@ -200,22 +209,22 @@
         "absoluteUrl": true
       },
       "date": {
-        "selector": "span.chapter-release-date i, span.chapter-release-date",
-        "attr": "text"
+        "selector": "span.chapter-release-date"
       }
     }
   },
   "pages": {
     "request": {
       "method": "GET",
-      "url": "{{chapterUrl}}",
-      "queryParams": {
-        "style": "list"
-      }
+      "url": "{{chapterUrl}}?style=list"
     },
-    "itemSelector": "div.reading-content img.wp-manga-chapter-img, div.page-break img",
+    "itemSelector": "div.reading-content img.wp-manga-chapter-img, div.page-break img, li.blocks-gallery-item img",
     "imageUrl": {
-      "attr": ["data-src", "data-lazy-src", "src"],
+      "attr": [
+        "data-src",
+        "data-lazy-src",
+        "src"
+      ],
       "absoluteUrl": true
     }
   }

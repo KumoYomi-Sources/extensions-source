@@ -1,0 +1,25 @@
+{
+  "id": "lelmanga-fr",
+  "name": "Lelmanga",
+  "lang": "fr",
+  "extends": "mangathemesia",
+  "baseUrl": "https://www.lelmanga.com",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/lelmanga/res/mipmap-xxxhdpi/ic_launcher.png",
+  "mangaDetails": {
+    "fields": {
+      "title": {
+        "selector": [
+          "h1.entry-title",
+          ".ts-breadcrumb li:last-child span",
+          "h1"
+        ]
+      },
+      "author": {
+        "selector": ".imptdt:contains(Auteur) i"
+      },
+      "artist": {
+        "selector": ".imptdt:contains(Artiste) i"
+      }
+    }
+  }
+}

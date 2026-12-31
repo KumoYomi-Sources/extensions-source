@@ -1,0 +1,168 @@
+{
+  "id": "x-manga-fr",
+  "name": "X-Manga",
+  "lang": "fr",
+  "baseUrl": "https://x-manga.org",
+  "nsfw": true,
+  "vars": {
+    "cdnHost": "https://reader.hentai.gifts"
+  },
+  "popular": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?page={{page}}&sort=views",
+      "responseType": "json"
+    },
+    "itemsPath": "mangas",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverPath",
+        "prefix": "{{baseUrl}}",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.current",
+      "pageSize": 1
+    }
+  },
+  "latest": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?page={{page}}&sort=latest",
+      "responseType": "json"
+    },
+    "itemsPath": "mangas",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverPath",
+        "prefix": "{{baseUrl}}",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.current",
+      "pageSize": 1
+    }
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas?page={{page}}&search={{encodedQuery}}",
+      "responseType": "json"
+    },
+    "itemsPath": "mangas",
+    "fields": {
+      "title": {
+        "jsonPath": "title"
+      },
+      "url": {
+        "jsonPath": "slug",
+        "prefix": "{{baseUrl}}/manga/"
+      },
+      "cover": {
+        "jsonPath": "coverPath",
+        "prefix": "{{baseUrl}}",
+        "absoluteUrl": true
+      }
+    },
+    "hasNextPageCalc": {
+      "totalPath": "pagination.totalPages",
+      "pagePath": "pagination.current",
+      "pageSize": 1
+    }
+  },
+  "mangaDetails": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "fields": {
+      "title": {
+        "jsonPath": "manga.title"
+      },
+      "cover": {
+        "jsonPath": "manga.coverPath",
+        "prefix": "{{baseUrl}}",
+        "absoluteUrl": true
+      },
+      "description": {
+        "jsonPath": "manga.description"
+      },
+      "author": {
+        "jsonPath": "manga.authors",
+        "joinAll": ", "
+      },
+      "artist": {
+        "jsonPath": "manga.artists",
+        "joinAll": ", "
+      },
+      "genres": {
+        "jsonPath": "manga.genres",
+        "joinAll": ", "
+      },
+      "status": {
+        "jsonPath": "manga.status"
+      }
+    },
+    "statusMap": {
+      "ongoing": "ongoing",
+      "completed": "completed",
+      "hiatus": "hiatus"
+    }
+  },
+  "chapters": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/{{mangaSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "manga.chapters",
+    "fields": {
+      "title": {
+        "jsonTemplate": "Chapitre {{chapterNumber}} - {{title}}"
+      },
+      "url": {
+        "jsonPath": "id",
+        "prefix": "{{baseUrl}}/read/"
+      },
+      "date": {
+        "jsonPath": "publishedAt"
+      },
+      "chapterNumber": {
+        "jsonPath": "chapterNumber"
+      }
+    }
+  },
+  "pages": {
+    "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/mangas/read/{{chapterSlug}}",
+      "responseType": "json"
+    },
+    "itemsPath": "chapter.pages",
+    "imageUrl": {
+      "jsonPath": "filePath",
+      "prefix": "{{vars.cdnHost}}",
+      "absoluteUrl": true
+    }
+  },
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/main/src/fr/scanhentaimenu/res/mipmap-xxxhdpi/ic_launcher.png"
+}
